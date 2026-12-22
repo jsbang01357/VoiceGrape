@@ -37,9 +37,11 @@ npm run typecheck
 
 ## 배포
 
+`main`에 푸시하면 Cloudflare Workers Builds가 `npm run build`와 `npx wrangler deploy`로 자동 배포합니다.
+D1 마이그레이션은 자동으로 적용되지 않으므로, 새 마이그레이션이 있으면 푸시하기 전에 직접 실행합니다.
+
 ```bash
-npm run db:migrate   # 새 마이그레이션이 있을 때만
-npm run deploy
+npm run db:migrate
 ```
 
 관리자는 회원가입한 뒤 직접 지정합니다.
