@@ -1,7 +1,7 @@
 # VoiceGrape (음성 포도)
 
 문장을 소리 내어 읽으면 피치, 포먼트, 지터, 시머, HNR을 분석해 목소리의 특징을 보여주는 웹앱입니다.
-Cloudflare Workers에서 `voicegrape.jisong.dev`로 서비스하도록 만들었습니다.
+Cloudflare Workers에서 `voicegrape.jisong.dev`로 서비스합니다.
 
 - **분석은 브라우저 안에서만** 합니다. 녹음은 서버로 보내지 않으며, 받는 API도 없습니다.
 - 로그인하면 분석 수치와 읽은 문구를 D1에 저장해 변화 추이를 볼 수 있습니다. 게스트도 분석은 모두 쓸 수 있습니다.
@@ -37,12 +37,9 @@ npm run typecheck
 
 ## 배포
 
-처음 한 번:
-
 ```bash
-npx wrangler d1 create voicegrape   # 나온 id를 wrangler.jsonc의 database_id에 넣는다
-npm run db:migrate
-npm run deploy                      # custom domain의 DNS 레코드도 함께 만든다
+npm run db:migrate   # 새 마이그레이션이 있을 때만
+npm run deploy
 ```
 
 관리자는 회원가입한 뒤 직접 지정합니다.
