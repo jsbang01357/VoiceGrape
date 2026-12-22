@@ -1,16 +1,25 @@
-# Python 캐시
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.tsbuildinfo
+
+# Python (legacy/streamlit, scripts)
 __pycache__/
 *.py[cod]
-*$py.class
-
-# 가상환경
 .venv/
 venv/
 env/
 
 # Streamlit 보안 설정 (절대 커밋 금지)
-.streamlit/secrets.toml
+**/.streamlit/secrets.toml
 
-# OS 관련 파일
+# 실제 사람의 녹음은 커밋하지 않는다. 합성 음성 픽스처만 예외
+*.wav
+*.mp3
+*.webm
+!test/fixtures/*.wav
+
 .DS_Store
 Thumbs.db
+.idea/

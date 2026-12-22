@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "voicegrape",
+  "account_id": "44dd9bdd72b3e9059e26678dd831e0c0",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "voicegrape.jisong.dev", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "voicegrape",
+      "database_id": "4785afcd-8625-4af0-b05f-dece32026995",
+      "migrations_dir": "worker/migrations"
+    }
+  ]
+}
